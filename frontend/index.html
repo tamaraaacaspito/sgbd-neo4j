@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa de infraestructura · Neo4j</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="panel">
+    <header>
+      <h1>Mapa de infraestructura</h1>
+      <p class="sub">Dependencias entre servidores, máquinas virtuales, aplicaciones, bases de datos y servicios.</p>
+    </header>
+
+    <section>
+      <label for="centro">Componente central</label>
+      <div class="row">
+        <input id="centro" type="text" value="APP-000001" autocomplete="off" spellcheck="false">
+        <button id="cargar" class="primary">Mostrar</button>
+      </div>
+      <div class="chips">
+        <button class="chip" data-centro="APP-000001">APP-000001</button>
+        <button class="chip" data-centro="SRV-000001">SRV-000001</button>
+        <button class="chip" data-centro="BD-000001">BD-000001</button>
+        <button class="chip" data-centro="">Vista general</button>
+      </div>
+      <p class="hint">Muestra el componente y todo lo que está a hasta 2 saltos. Doble clic en un nodo para recentrar el mapa en él.</p>
+    </section>
+
+    <section>
+      <label for="limite">Máximo de relaciones</label>
+      <select id="limite">
+        <option>50</option>
+        <option selected>150</option>
+        <option>300</option>
+        <option>500</option>
+      </select>
+      <label class="check"><input id="verEtiquetas" type="checkbox" checked> Mostrar nombre de las relaciones</label>
+    </section>
+
+    <section>
+      <h2>Tipos de componente</h2>
+      <ul id="leyendaNodos" class="legend"></ul>
+    </section>
+
+    <section>
+      <h2>Tipos de relación</h2>
+      <ul id="leyendaRel" class="legend"></ul>
+    </section>
+
+    <section id="detalle" class="detalle" hidden>
+      <h2>Componente seleccionado</h2>
+      <div id="detalleCuerpo"></div>
+    </section>
+
+    <footer>
+      <dl class="stats">
+        <div><dt>Nodos</dt><dd id="stNodos">–</dd></div>
+        <div><dt>Relaciones</dt><dd id="stAristas">–</dd></div>
+        <div><dt>Consulta Neo4j</dt><dd id="stMs">–</dd></div>
+        <div><dt>Total (red)</dt><dd id="stTotal">–</dd></div>
+      </dl>
+    </footer>
+  </aside>
+
+  <main>
+    <div id="grafo" role="img" aria-label="Grafo de dependencias de infraestructura"></div>
+    <div id="mensaje" class="mensaje" hidden></div>
+    <div class="tools">
+      <button id="ajustar" title="Ajustar a la pantalla">Ajustar</button>
+      <button id="fisica" title="Activar o detener el movimiento">Detener</button>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
