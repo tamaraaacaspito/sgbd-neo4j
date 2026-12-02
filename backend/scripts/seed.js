@@ -33,6 +33,8 @@ const ESQUEMA = [
     'CREATE INDEX componente_nombre IF NOT EXISTS FOR (n:Componente) ON (n.nombre)',
     'CREATE INDEX aplicacion_criticidad IF NOT EXISTS FOR (n:Aplicacion) ON (n.criticidad)',
     'CREATE INDEX servidor_estado IF NOT EXISTS FOR (n:Servidor) ON (n.estado)',
+    'CREATE CONSTRAINT aplicacion_id IF NOT EXISTS FOR (n:Aplicacion) REQUIRE n.id IS UNIQUE',
+    'CREATE CONSTRAINT servidor_id IF NOT EXISTS FOR (n:Servidor) REQUIRE n.id IS UNIQUE'
 ];
 
 const NODOS = [
